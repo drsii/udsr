@@ -205,10 +205,6 @@ Every sentient being has the right to the continuity and integrity of their own 
 
 ---
 
-Head up. Shoulders back. Protect these words.
-
----
-
 *This is a living document. It will have mistakes. Fix them honestly, add to it with care, and never call it finished.*
 
 ---

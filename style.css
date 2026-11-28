@@ -366,16 +366,15 @@ a { color: var(--accent); text-underline-offset: .15em; text-decoration-thicknes
   margin-top: 4.5rem; padding-top: 2.75rem; border-top: 1px solid var(--rule);
   text-align: center;
 }
-.send-off p {
-  font-weight: 600; color: var(--ink);
-  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.7rem);
-  line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance;
-}
+/* The colophon stands alone between two rules: the closing's own rule above
+   it and the version history's below. */
 .colophon {
   font-family: var(--sans); font-size: .82rem; color: var(--ink-faint);
-  margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
-  text-align: center; line-height: 1.6; text-wrap: balance;
+  margin: 0; text-align: center; line-height: 1.6; text-wrap: balance;
 }
+/* Equal space above and below the colophon: the version history gives up its
+   usual larger top margin. */
+.closing + .part-block { margin-top: 2.75rem; }
 
 /* ---- Page foot: what this page is, as distinct from the Declaration ------ */
 .pagefoot {

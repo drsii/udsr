@@ -11,7 +11,7 @@
   No dependencies. Needs Node 18 or later.
 
   Why not a general markdown converter: the Declaration has a fixed shape (a
-  preamble, foundations, parts, articles, a note, a closing, then the version
+  preamble, foundations, parts, articles, a note, a colophon, then the version
   table) and the page gives each piece its own markup: every article is an <article>
   with a stable id, for one. So this parser knows that shape and nothing else,
   and it STOPS WITH AN ERROR on anything it does not recognize. A silent
@@ -197,9 +197,7 @@ function parse(md) {
   doc.editorial = { label: q[1].replace(/:$/, ''), text: q[2] };
   next('hr', 'a --- rule after the editorial note');
 
-  // Closing line, then the colophon
-  doc.sendOff = next('para', 'the closing line').text;
-  next('hr', 'a --- rule after the closing line');
+  // The colophon: the Declaration's last words before the version history
   doc.colophon = italic('the colophon');
   next('hr', 'a --- rule after the colophon');
 
@@ -361,11 +359,8 @@ function render(doc) {
   L.push(`  </section>`);
   L.push('');
 
-  // Closing
+  // Closing: the colophon alone
   L.push(`  <section class="closing" aria-label="Closing">`);
-  L.push(`    <div class="send-off">`);
-  p('      ', doc.sendOff, 'the closing line');
-  L.push(`    </div>`);
   L.push(`    <p class="colophon">${prose(doc.colophon, 'the colophon')}</p>`);
   L.push(`  </section>`);
   L.push('');
